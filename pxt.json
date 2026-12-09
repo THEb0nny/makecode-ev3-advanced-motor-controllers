@@ -6,7 +6,7 @@
     "dependencies": {
         "ev3": "*",
         "automation": "github:microsoft/pxt-automation#v0.0.3",
-        "control-tools": "github:theb0nny/makecode-ev3-control-tools#v2.0.1"
+        "control-tools": "github:theb0nny/makecode-ev3-control-tools#v2.1.0"
     },
     "files": [
         "README.md",
@@ -21,7 +21,7 @@
         "test.ts"
     ],
     "targetVersions": {
-        "target": "1.5.9-29-gc78afbb",
+        "target": "1.8.0",
         "targetId": "ev3"
     },
     "supportedTargets": [
