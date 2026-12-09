@@ -529,8 +529,8 @@ namespace chassis {
      * @param decelValue значение длины замедления для энкодера, eg: 100
      */
     //% blockId="ChassisSyncRampMovement"
-    //% block="sync chassis ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
-    //% block.loc.ru="синхронизированное управление шасси с ускорением на старте $vStart\\% макс $vMax\\% финише $vFinish\\% на расстояние $totalValue ускорения $accelValue замедления $decelValue"
+    //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
+    //% block.loc.ru="синхронизированное линейное движение шасси с ускорением на старте $vStart\\% макс $vMax\\% финише $vFinish\\% на расстояние $totalValue ускорения $accelValue замедления $decelValue"
     //% inlineInputMode="inline"
     //% vStart.shadow="motorSpeedPicker"
     //% vMax.shadow="motorSpeedPicker"
@@ -538,7 +538,7 @@ namespace chassis {
     //% weight="99"
     //% subcategory="Движение"
     //% group="Синхронизированное движение с ускорениями"
-    export function syncRampMovement(vStart: number, vMax: number, vFinish: number, totalValue: number, accelValue: number, decelValue: number) {
+    export function syncLinearRampMovement(vStart: number, vMax: number, vFinish: number, totalValue: number, accelValue: number, decelValue: number) {
         if (!leftMotor || !rightMotor) return;
         if (vMax == 0 || totalValue == 0) {
             stop(Braking.Hold);
