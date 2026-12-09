@@ -3,7 +3,11 @@
  * Based 1.1 ver, 2023/09/27.
  * https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/AdvMtCtrls.bpm
  */
-//% block="AdvMotCtrls" weight="50" color="#02ab38" icon="\uf3fd" advanced="true"
+//% block="AdvMotCtrls"
+//% color="#02ab38"
+//% icon="\uf3fd"
+//% weight=50
+//% advanced=true
 namespace advmotctrls {
     // Синхронизация колёс по соотношению скоростей
     // Используется математика параболистического профиля ускорения моторов
@@ -56,12 +60,12 @@ namespace advmotctrls {
      * @param vLeft left motor target speed (power), eg: 50
      * @param vRight right motor target speed (power), eg: 50
      */
-    //% blockId="GetErrorSyncMotors"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-error-sync-motors
+    //% blockId=GetErrorSyncMotors
     //% block="get error sync chassis at eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
-    //% inlineInputMode="inline"
-    //% weight="99"
+    //% weight=99
     //% group="Chassis sync at different speeds"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-error-sync-motors
     export function getErrorSyncMotors(eLeft: number, eRight: number, vLeft: number, vRight: number): number {
         return (vRight * eLeft) - (vLeft * eRight);
     }
@@ -72,12 +76,12 @@ namespace advmotctrls {
      * @param vLeft left motor target speed (power), eg: 50
      * @param vRight right motor target speed (power), eg: 50
      */
-    //% blockId="GetPwrSyncMotors"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-pwr-sync-motors
+    //% blockId=GetPwrSyncMotors
     //% block="get pwr sync chassis at u = $u vLeft = $vLeft vRight = $vRight"
-    //% inlineInputMode="inline"
-    //% weight="98"
+    //% weight=98
     //% group="Chassis sync at different speeds"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-pwr-sync-motors
     export function getPwrSyncMotors(u: number, vLeft: number, vRight: number): MotorsPower {
         const pLeft = vLeft - (Math.abs(vRight + 1) - Math.abs(vRight)) * u;
         const pRight = vRight + (Math.abs(vLeft + 1) - Math.abs(vLeft)) * u;
@@ -96,15 +100,15 @@ namespace advmotctrls {
      * @param decelValue deceleration distance in encoder ticks, eg: 150
      * @param isNeg reverse direction, eg: false
      */
-    //% blockId="AccOneEncConfig"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-one-enc-config
+    //% blockId=AccOneEncConfig
     //% block="config motor acceleration minPwr = $minPwr maxPwr = $maxPwr|accelValue = $accelValue decelValue = $decelValue totalValue = $totalValue|isNeg $isNeg"
-    //% inlineInputMode="inline"
-    //% minPwr.shadow="motorSpeedPicker"
-    //% maxPwr.shadow="motorSpeedPicker"
-    //% isNeg.shadow="toggleOnOff"
-    //% weight="89"
+    //% weight=89
     //% group="Motor acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% minPwr.shadow=motorSpeedPicker
+    //% maxPwr.shadow=motorSpeedPicker
+    //% isNeg.shadow=toggleOnOff
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-one-enc-config
     export function accOneEncConfig(minPwr: number, maxPwr: number, totalValue: number, accelValue: number, decelValue: number, isNeg: boolean) {
         accMotorMinPwr = Math.abs(minPwr);
         accMotorMaxPwr = Math.abs(maxPwr);
@@ -118,12 +122,12 @@ namespace advmotctrls {
      * Compute acceleration/deceleration power for a single motor.
      * @param enc motor encoder value, eg: 0
      */
-    //% blockId="AccOneEncCompute"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-one-enc-compute
+    //% blockId=AccOneEncCompute
     //% block="compute accel/deceleration motor at enc = $enc"
-    //% inlineInputMode="inline"
-    //% weight="88"
+    //% weight=88
     //% group="Motor acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-one-enc-compute
     export function accOneEncCompute(enc: number): AccelMotor {
         let done = false;
         let pwrOut = 0;
@@ -158,16 +162,16 @@ namespace advmotctrls {
      * @param decelValue deceleration distance in encoder ticks, eg: 150
      * @param isNeg reverse direction, eg: false
      */
-    //% blockId="AccTwoEncLinearMotionConfig"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-linear-motion-config
+    //% blockId=AccTwoEncLinearMotionConfig
     //% block="config accel/deceleration chassis at startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
-    //% inlineInputMode="inline"
-    //% startPwr.shadow="motorSpeedPicker"
-    //% maxPwr.shadow="motorSpeedPicker"
-    //% endPwr.shadow="motorSpeedPicker"
-    //% isNeg.shadow="toggleOnOff"
-    //% weight="79"
+    //% weight=79
     //% group="Chassis sync with acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% startPwr.shadow=motorSpeedPicker
+    //% maxPwr.shadow=motorSpeedPicker
+    //% endPwr.shadow=motorSpeedPicker
+    //% isNeg.shadow=toggleOnOff
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-linear-motion-config
     export function accTwoEncLinearMotionConfig(startPwr: number, maxPwr: number, endPwr: number, totalValue: number, accelValue: number, decelValue: number, isNeg: boolean) {
         accMotorsStartingPwr = Math.abs(startPwr);
         accMotorsMaxPwr = Math.abs(maxPwr);
@@ -183,12 +187,12 @@ namespace advmotctrls {
      * @param eLeft left motor encoder value, eg: 0
      * @param eRight right motor encoder value, eg: 0
      */
-    //% blockId="AccTwoEncLinearMotionCompute"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-linear-motion-compute
+    //% blockId=AccTwoEncLinearMotionCompute
     //% block="compute accel/deceleration chassis at eLeft = $eLeft eRight = $eRight"
-    //% inlineInputMode="inline"
-    //% weight="78"
+    //% weight=78
     //% group="Chassis sync with acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-linear-motion-compute
     export function accTwoEncLinearMotionCompute(eLeft: number, eRight: number): AccelMotor {
         let done = false;
         let pwrOut = 0;
@@ -227,16 +231,16 @@ namespace advmotctrls {
      * @param isNegLeft reverse direction for left motor, eg: false
      * @param isNegRight reverse direction for right motor, eg: false
      */
-    //% blockId="AccTwoEncComplexMotionConfig"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-complex-motion-config
+    //% blockId=AccTwoEncComplexMotionConfig
     //% block="config accel/deceleration chassis at startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
-    //% inlineInputMode="inline"
-    //% startingPwr.shadow="motorSpeedPicker"
-    //% maxPwrLeft.shadow="motorSpeedPicker"
-    //% maxPwrRight.shadow="motorSpeedPicker"
-    //% finishingPwr.shadow="motorSpeedPicker"
-    //% weight="69"
+    //% weight=69
     //% group="Chassis sync with acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% startingPwr.shadow=motorSpeedPicker
+    //% maxPwrLeft.shadow=motorSpeedPicker
+    //% maxPwrRight.shadow=motorSpeedPicker
+    //% finishingPwr.shadow=motorSpeedPicker
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-complex-motion-config
     export function accTwoEncComplexMotionConfig(startingPwr: number, maxPwrLeft: number, maxPwrRight: number, finishingPwr: number, totalValue: number, accelValue: number, decelValue: number, isNegLeft: boolean, isNegRight: boolean) {
         const absStartingPwr = Math.abs(startingPwr);
         const absMaxLeft = Math.abs(maxPwrLeft);
@@ -299,12 +303,12 @@ namespace advmotctrls {
      * @param eLeft left motor encoder value, eg: 0
      * @param eRight right motor encoder value, eg: 0
      */
-    //% blockId="AccTwoEncComplexMotionCompute"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-complex-motion-compute
+    //% blockId=AccTwoEncComplexMotionCompute
     //% block="compute accel/deceleration chassis with different max speeds at eLeft = $eLeft eRight = $eRight"
-    //% inlineInputMode="inline"
-    //% weight="68"
+    //% weight=68
     //% group="Chassis sync with acceleration/deceleration"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-complex-motion-compute
     export function accTwoEncComplexMotionCompute(eLeft: number, eRight: number): AccelMotors {
         const profileLeft = accTwoEncComplexMotionComputeMotorProfile(
             eLeft,

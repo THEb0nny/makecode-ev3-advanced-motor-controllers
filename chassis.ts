@@ -3,7 +3,9 @@
  * Шасси робота с дифференциальным приводом.
  */
 //% block="Chassis"
-//% color="#02909D" weight="88" icon="\uf1b9"
+//% color="#02909D"
+//% icon="\uf1b9"
+//% weight=88
 namespace chassis {
 
     // export let motorsPair: motors.SynchedMotorPair; // Моторная пара
@@ -124,19 +126,19 @@ namespace chassis {
      * @param setLeftMotReverse reverse left motor direction, eg: false
      * @param setRightMotReverse reverse right motor direction, eg: false
      */
-    //% blockId="ChassisSetMotors"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-motors
+    //% blockId=ChassisSetMotors
     //% block="set motors to chassis $newLeftMotors $newRightMotors|at reverse $setLeftMotReverse $setRightMotReverse"
-    //% newLeftMotors.fieldEditor="motors"
-    //% newLeftMotors.fieldOptions.decompileLiterals="1"
-    //% newRightMotors.fieldEditor="motors"
-    //% newRightMotors.fieldOptions.decompileLiterals="1"
-    //% setLeftMotReverse.shadow="toggleOnOff"
-    //% setRightMotReverse.shadow="toggleOnOff"
-    //% inlineInputMode="inline"
-    //% expandableArgumentMode="disabled"
-    //% weight="98"
+    //% weight=98
     //% group="Setup"
+    //% inlineInputMode=inline
+    //% expandableArgumentMode=disabled
+    //% newLeftMotors.fieldEditor="motors"
+    //% newLeftMotors.fieldOptions.decompileLiterals=true
+    //% newRightMotors.fieldEditor="motors"
+    //% newRightMotors.fieldOptions.decompileLiterals=true
+    //% setLeftMotReverse.shadow=toggleOnOff
+    //% setRightMotReverse.shadow=toggleOnOff
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-motors
     export function setMotors(newLeftMotors: motors.Motor, newRightMotors: motors.Motor, setLeftMotReverse: boolean, setRightMotReverse: boolean) {
         if (newLeftMotors == newRightMotors) {
             console.log("Error: the same motor is specified for the left and right motors!");
@@ -157,13 +159,13 @@ namespace chassis {
      * When disabled, motors are controlled by raw power.
      * @param regulated speed regulation state, eg: false
      */
-    //% blockId="ChassisSetSpeedRegulated"
+    //% blockId=ChassisSetSpeedRegulated
     //% block="set speed regulated motors to chassis $regulated"
-    //% regulated.shadow="toggleOnOff"
-    //% inlineInputMode="inline"
-    //% weight="97"
+    //% blockHidden=true
+    //% weight=97
     //% group="Setup"
-    //% blockHidden="true"
+    //% inlineInputMode=inline
+    //% regulated.shadow=toggleOnOff
     export function setSpeedRegulated(regulated: boolean) {
         leftMotor.setRegulated(regulated);
         rightMotor.setRegulated(regulated);
@@ -175,12 +177,12 @@ namespace chassis {
      * Negative values are converted to their absolute value.
      * @param settleTime chassis settle time in ms, eg: 50
      */
-    //% blockId="ChassisSetBrakeSettleTime"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-brake-settle-time
+    //% blockId=ChassisSetBrakeSettleTime
     //% block="set settle time after brake $settleTime ms"
-    //% inlineInputMode="inline"
-    //% weight="96"
+    //% weight=96
     //% group="Setup"
+    //% inlineInputMode=inline
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-brake-settle-time
     export function setBrakeSettleTime(settleTime: number) {
         if (settleTime < 0) console.log("Warning: settleTime is negative. Using absolute value.");
         brakeSettleTime = Math.abs(settleTime);
@@ -194,13 +196,13 @@ namespace chassis {
      * @param Kd derivative gain, eg: 0.5
      * @param Kf derivative filter coefficient, eg: 0
      */
-    //% blockId="ChassisSetSyncRegulatorGains"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-sync-regulator-gains
+    //% blockId=ChassisSetSyncRegulatorGains
     //% block="set chassis sync pid gains Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
-    //% inlineInputMode="inline"
-    //% expandableArgumentMode="toggle"
-    //% weight="95"
+    //% weight=95
     //% group="Setup"
+    //% inlineInputMode=inline
+    //% expandableArgumentMode=toggle
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-sync-regulator-gains
     export function setSyncRegulatorGains(Kp: number, Ki: number, Kd: number, Kf?: number) {
         if (Kp < 0) console.log("Warning: Kp is negative. Using absolute value.");
         if (Ki < 0) console.log("Warning: Ki is negative. Using absolute value.");
@@ -237,11 +239,12 @@ namespace chassis {
      * Negative values are converted to their absolute value.
      * @param diametr wheel diameter in mm, eg: 56
      */
-    //% blockId="ChassisSetWheelDiametr"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-wheel-diametr
+    //% blockId=ChassisSetWheelDiametr
     //% block="set wheel diameter = $diametr mm"
-    //% weight="95" blockGap="8"
+    //% weight=95
+    //% blockGap=8
     //% group="Wheels"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-wheel-diametr
     export function setWheelDiametr(diametr: number) {
         if (diametr < 0) console.log("Warning: diametr is negative, using absolute value.");
         wheelDiametr = Math.abs(diametr);
@@ -250,11 +253,11 @@ namespace chassis {
     /**
      * Get the wheel diameter in mm.
      */
-    //% blockId="ChassisGetWheelDiametr"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-wheel-diametr
+    //% blockId=ChassisGetWheelDiametr
     //% block="get wheel diameter in mm"
-    //% weight="94"
+    //% weight=94
     //% group="Wheels"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-wheel-diametr
     export function getWheelDiametr(): number {
         return wheelDiametr;
     }
@@ -264,11 +267,12 @@ namespace chassis {
      * Negative values are converted to their absolute value.
      * @param length distance between wheel centers in mm, eg: 130
      */
-    //% blockId="ChassisSetBaseLength"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-base-length
+    //% blockId=ChassisSetBaseLength
     //% block="set base length = $length mm"
-    //% weight="93" blockGap="8"
+    //% weight=93
+    //% blockGap=8
     //% group="Wheelbase"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-base-length
     export function setBaseLength(length: number) {
         if (length < 0) console.log("Warning: length is negative. Using absolute value.");
         baseLength = Math.abs(length);
@@ -277,11 +281,11 @@ namespace chassis {
     /**
      * Get the wheelbase length (track width) in mm.
      */
-    //% blockId="ChassisGetBaseLength"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-base-length
+    //% blockId=ChassisGetBaseLength
     //% block="get base length in mm"
-    //% weight="92"
+    //% weight=92
     //% group="Wheelbase"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-base-length
     export function getBaseLength() {
         return baseLength;
     }
@@ -292,13 +296,13 @@ namespace chassis {
      * @param setBrake braking mode (if omitted, keeps the previous setting), eg: Braking.Hold
      * @param settleTime settle time after stopping in ms, eg: 100
      */
-    //% blockId="ChassisStop"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/stop
+    //% blockId=ChassisStop
     //% block="chassis stop||hold $setBrake|settle time $settleTime"
-    //% inlineInputMode="inline"
-    //% expandableArgumentMode="toggle"
-    //% weight="99"
+    //% weight=99
     //% group="Move"
+    //% inlineInputMode=inline
+    //% expandableArgumentMode=toggle
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/stop
     export function stop(setBrake?: Braking, settleTime?: number) {
         if (!leftMotor || !rightMotor) return;
         if (settleTime == undefined) settleTime = brakeSettleTime; // Возьмём значение по умолчанию
@@ -362,14 +366,14 @@ namespace chassis {
      * @param turnRatio steering ratio (> 0 turns right, < 0 turns left), eg: 0
      * @param speed driving speed (power), eg: 50
      */
-    //% blockId="ChassisSteeringCommand"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/steering-command
+    //% blockId=ChassisSteeringCommand
     //% block="steering command in direction $turnRatio at $speed\\%"
-    //% inlineInputMode="inline"
-    //% turnRatio.shadow="motorTurnRatioPicker"
-    //% speed.shadow="motorSpeedPicker"
-    //% weight="98"
+    //% weight=98
     //% group="Move"
+    //% inlineInputMode=inline
+    //% turnRatio.shadow=motorTurnRatioPicker
+    //% speed.shadow=motorSpeedPicker
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/steering-command
     export function steeringCommand(turnRatio: number, speed: number) {
         const { speedLeft, speedRight } = getSpeedsAtSteering(turnRatio, speed);
         setPower(speedLeft, speedRight);
@@ -383,15 +387,16 @@ namespace chassis {
      * @param unit measurement unit, eg: MoveUnit.Degrees
      * @param braking braking mode, eg: MotionBraking.Hold
      */
-    //% blockId="ChassisSyncMovement"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-movement
+    //% blockId=ChassisSyncMovement
     //% block="sync chassis movement at $vLeft\\% $vRight\\% for value = $value $unit braking $braking"
-    //% inlineInputMode="inline"
-    //% vLeft.shadow="motorSpeedPicker"
-    //% vRight.shadow="motorSpeedPicker"
-    //% weight="98" blockGap="8"
+    //% weight=98
+    //% blockGap=8
     //% subcategory="Movement"
     //% group="Synchronized movement"
+    //% inlineInputMode=inline
+    //% vLeft.shadow=motorSpeedPicker
+    //% vRight.shadow=motorSpeedPicker
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-movement
     export function syncMovement(vLeft: number, vRight: number, value: number, unit: MoveUnit, braking: MotionBraking) {
         if (!leftMotor || !rightMotor) return;
         if (vLeft == 0 && vRight == 0 ||
@@ -465,15 +470,16 @@ namespace chassis {
      * @param unit measurement unit, eg: MoveUnit.Degrees
      * @param braking braking mode, eg: MotionBraking.Hold
      */
-    //% blockId="ChassisSyncSteeringMovement"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-steering-movement
+    //% blockId=ChassisSyncSteeringMovement
     //% block="sync chassis movement in direction $turnRatio at $speed\\% for value = $value $unit braking $braking"
-    //% inlineInputMode="inline"
-    //% turnRatio.shadow="motorTurnRatioPicker"
-    //% speed.shadow="motorSpeedPicker"
-    //% weight="98" blockGap="8"
+    //% weight=98
+    //% blockGap=8
     //% subcategory="Movement"
     //% group="Synchronized movement"
+    //% inlineInputMode=inline
+    //% turnRatio.shadow=motorTurnRatioPicker
+    //% speed.shadow=motorSpeedPicker
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-steering-movement
     export function syncSteeringMovement(turnRatio: number, speed: number, value: number, unit: MoveUnit, braking: MotionBraking) {
         const { speedLeft, speedRight } = getSpeedsAtSteering(turnRatio, speed);
         syncMovement(speedLeft, speedRight, value, unit, braking);
@@ -525,16 +531,16 @@ namespace chassis {
      * @param accelValue acceleration distance in encoder ticks, eg: 50
      * @param decelValue deceleration distance in encoder ticks, eg: 100
      */
-    //% blockId="ChassisSyncLinearRampMovement"
-    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-linear-ramp-movement
+    //% blockId=ChassisSyncLinearRampMovement
     //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
-    //% inlineInputMode="inline"
-    //% vStart.shadow="motorSpeedPicker"
-    //% vMax.shadow="motorSpeedPicker"
-    //% vFinish.shadow="motorSpeedPicker"
-    //% weight="99"
+    //% weight=99
     //% subcategory="Movement"
     //% group="Synchronized ramp movement"
+    //% inlineInputMode=inline
+    //% vStart.shadow=motorSpeedPicker
+    //% vMax.shadow=motorSpeedPicker
+    //% vFinish.shadow=motorSpeedPicker
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-linear-ramp-movement
     export function syncLinearRampMovement(vStart: number, vMax: number, vFinish: number, totalValue: number, accelValue: number, decelValue: number) {
         if (!leftMotor || !rightMotor) return;
         if (vMax == 0 || totalValue == 0) {
