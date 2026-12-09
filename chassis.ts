@@ -397,7 +397,7 @@ namespace chassis {
     export function syncMovement(vLeft: number, vRight: number, value: number, unit: MoveUnit, braking: MotionBraking) {
         if (!leftMotor || !rightMotor) return;
         if (vLeft == 0 && vRight == 0 ||
-            ((unit == MoveUnit.Rotations || unit == MoveUnit.Degrees) && value == 0) ||
+            ((unit == MoveUnit.Rotations || unit == MoveUnit.Degrees) && value <= 0) ||
             ((unit == MoveUnit.Seconds || unit == MoveUnit.MilliSeconds) && value <= 0)) {
             stop(Braking.Hold);
             return;
