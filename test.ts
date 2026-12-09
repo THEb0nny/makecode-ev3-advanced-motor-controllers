@@ -34,7 +34,6 @@ function LineFollowExample(speed: number) {
 }
 */
 
-
 function RampArcMovementExample(vStarting: number, vLeftMax: number, vRightMax: number, vFinishing: number, accelDist: number, decelDist: number, totalDist: number, debug: boolean = false) {
     if (totalDist == 0) {
         return;
@@ -104,7 +103,6 @@ function RampArcMovementExample(vStarting: number, vLeftMax: number, vRightMax: 
     }
     chassis.stop(Braking.Hold);
 }
-
 
 function Test() {
     chassis.setMotors(motors.mediumB, motors.mediumC, true, false);
