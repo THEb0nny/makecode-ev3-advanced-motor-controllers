@@ -125,6 +125,7 @@ namespace chassis {
      * @param setRightMotReverse reverse right motor direction, eg: false
      */
     //% blockId="ChassisSetMotors"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-motors
     //% block="set motors to chassis $newLeftMotors $newRightMotors|at reverse $setLeftMotReverse $setRightMotReverse"
     //% newLeftMotors.fieldEditor="motors"
     //% newLeftMotors.fieldOptions.decompileLiterals="1"
@@ -175,6 +176,7 @@ namespace chassis {
      * @param settleTime chassis settle time in ms, eg: 50
      */
     //% blockId="ChassisSetBrakeSettleTime"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-brake-settle-time
     //% block="set settle time after brake $settleTime ms"
     //% inlineInputMode="inline"
     //% weight="96"
@@ -193,6 +195,7 @@ namespace chassis {
      * @param Kf derivative filter coefficient, eg: 0
      */
     //% blockId="ChassisSetSyncRegulatorGains"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-sync-regulator-gains
     //% block="set chassis sync pid gains Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
     //% inlineInputMode="inline"
     //% expandableArgumentMode="toggle"
@@ -235,6 +238,7 @@ namespace chassis {
      * @param diametr wheel diameter in mm, eg: 56
      */
     //% blockId="ChassisSetWheelDiametr"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-wheel-diametr
     //% block="set wheel diameter = $diametr mm"
     //% weight="95" blockGap="8"
     //% group="Wheels"
@@ -247,6 +251,7 @@ namespace chassis {
      * Get the wheel diameter in mm.
      */
     //% blockId="ChassisGetWheelDiametr"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-wheel-diametr
     //% block="get wheel diameter in mm"
     //% weight="94"
     //% group="Wheels"
@@ -260,6 +265,7 @@ namespace chassis {
      * @param length distance between wheel centers in mm, eg: 130
      */
     //% blockId="ChassisSetBaseLength"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/set-base-length
     //% block="set base length = $length mm"
     //% weight="93" blockGap="8"
     //% group="Wheelbase"
@@ -272,6 +278,7 @@ namespace chassis {
      * Get the wheelbase length (track width) in mm.
      */
     //% blockId="ChassisGetBaseLength"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/get-base-length
     //% block="get base length in mm"
     //% weight="92"
     //% group="Wheelbase"
@@ -286,6 +293,7 @@ namespace chassis {
      * @param settleTime settle time after stopping in ms, eg: 100
      */
     //% blockId="ChassisStop"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/stop
     //% block="chassis stop||hold $setBrake|settle time $settleTime"
     //% inlineInputMode="inline"
     //% expandableArgumentMode="toggle"
@@ -355,6 +363,7 @@ namespace chassis {
      * @param speed driving speed (power), eg: 50
      */
     //% blockId="ChassisSteeringCommand"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/steering-command
     //% block="steering command in direction $turnRatio at $speed\\%"
     //% inlineInputMode="inline"
     //% turnRatio.shadow="motorTurnRatioPicker"
@@ -375,6 +384,7 @@ namespace chassis {
      * @param braking braking mode, eg: MotionBraking.Hold
      */
     //% blockId="ChassisSyncMovement"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-movement
     //% block="sync chassis movement at $vLeft\\% $vRight\\% for value = $value $unit braking $braking"
     //% inlineInputMode="inline"
     //% vLeft.shadow="motorSpeedPicker"
@@ -456,6 +466,7 @@ namespace chassis {
      * @param braking braking mode, eg: MotionBraking.Hold
      */
     //% blockId="ChassisSyncSteeringMovement"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-steering-movement
     //% block="sync chassis movement in direction $turnRatio at $speed\\% for value = $value $unit braking $braking"
     //% inlineInputMode="inline"
     //% turnRatio.shadow="motorTurnRatioPicker"
@@ -515,6 +526,7 @@ namespace chassis {
      * @param decelValue deceleration distance in encoder ticks, eg: 100
      */
     //% blockId="ChassisSyncLinearRampMovement"
+    //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/chassis/sync-linear-ramp-movement
     //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
     //% inlineInputMode="inline"
     //% vStart.shadow="motorSpeedPicker"
