@@ -95,7 +95,7 @@ function RampArcMovementExample(vStarting: number, vLeftMax: number, vRightMax: 
         prevTime = currTime;
         const eml = chassis.leftMotor.angle() - emlPrev, emr = chassis.rightMotor.angle() - emrPrev;
         const out = advmotctrls.accTwoEncComplexMotionCompute(eml, emr);
-        if (out.isDoneLeft || out.isDoneRight) break;
+        if (out.isDoneLeft && out.isDoneRight) break;
         const errorRaw = advmotctrls.getErrorSyncMotors(eml, emr, out.pwrLeft, out.pwrRight);
         const error = Math.clamp(-1000, 1000, errorRaw);
         const u = chassis.pidChassisSync.compute(dt == 0 ? 1 : dt, -error);
