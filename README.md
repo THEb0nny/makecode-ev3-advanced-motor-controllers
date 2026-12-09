@@ -1,4 +1,4 @@
-# Advanced Motor Controllers for BrickCode (MakeCode) EV3
+# Advanced Motor Controllers Extension for BrickCode (MakeCode) EV3
 
 Extension (`adv-motor-controllers`) for LEGO MINDSTORMS EV3 in BrickCode (Microsoft MakeCode), implementing motor synchronization and parabolic acceleration/deceleration profiles based on the algorithm part of the [OFDL Advanced Motor Controller Block](https://github.com/ofdl-robotics-tw/EV3-CLEV3R-Modules/blob/main/Mods/AdvMtCtrls.bpm) (v1.1).
 
