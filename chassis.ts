@@ -148,7 +148,7 @@ namespace chassis {
         rightMotor.setInverted(setRightMotReverse); // Установите правильное свойство реверса двигателя
         // setSpeedRegulated(false); // Отключить регулирование скорости прошивки моторов
         const motorLeftType = leftMotor.toString().split(" ")[0][0];
-        const motorRightType = leftMotor.toString().split(" ")[0][0];
+        const motorRightType = rightMotor.toString().split(" ")[0][0];
         if (motorLeftType === "M" && motorRightType === "M") motors.motorMaxRPM = 250;
         else motors.motorMaxRPM = 170;
     }
@@ -207,11 +207,11 @@ namespace chassis {
         if (Kp < 0) console.log("Warning: Kp is negative. Using absolute value.");
         if (Ki < 0) console.log("Warning: Ki is negative. Using absolute value.");
         if (Kd < 0) console.log("Warning: Kd is negative. Using absolute value.");
-        if (Kf && Kf < 0) console.log("Warning: Kf is negative. Using absolute value.");
+        if (Kf !== undefined && Kf < 0) console.log("Warning: Kf is negative. Using absolute value.");
         syncKp = Math.abs(Kp);
         syncKi = Math.abs(Ki);
         syncKd = Math.abs(Kd);
-        if (Kf) syncKf = Math.abs(Kf);
+        if (Kf !== undefined) syncKf = Math.abs(Kf);
     }
 
     // Получить коэффицент Kp синхронизации моторов
@@ -267,7 +267,7 @@ namespace chassis {
      * @param length расстояние между центрами колёс в мм, eg: 130
      */
     //% blockId="ChassisSetBaseLength"
-    //% block="set base length = $length $unit mm"
+    //% block="set base length = $length mm"
     //% block.loc.ru="установить размер колеи шасси = $length мм"
     //% weight="93" blockGap="8"
     //% group="Колея"
@@ -302,7 +302,7 @@ namespace chassis {
     //% weight="99"
     //% group="Move"
     export function stop(setBrake?: Braking, settleTime?: number) {
-        if (!leftMotor && !rightMotor) return;
+        if (!leftMotor || !rightMotor) return;
         if (settleTime == undefined) settleTime = brakeSettleTime; // Возьмём значение по умолчанию
         else if (settleTime < 0) {
             console.log("Warning: settleTime is negative, using absolute value.");
@@ -395,7 +395,7 @@ namespace chassis {
     //% subcategory="Движение"
     //% group="Синхронизированное движение"
     export function syncMovement(vLeft: number, vRight: number, value: number, unit: MoveUnit, braking: MotionBraking) {
-        if (!leftMotor && !rightMotor) return;
+        if (!leftMotor || !rightMotor) return;
         if (vLeft == 0 && vRight == 0 ||
             ((unit == MoveUnit.Rotations || unit == MoveUnit.Degrees) && value == 0) ||
             ((unit == MoveUnit.Seconds || unit == MoveUnit.MilliSeconds) && value <= 0)) {
@@ -539,7 +539,7 @@ namespace chassis {
     //% subcategory="Движение"
     //% group="Синхронизированное движение с ускорениями"
     export function syncRampMovement(vStart: number, vMax: number, vFinish: number, totalValue: number, accelValue: number, decelValue: number) {
-        if (!leftMotor && !rightMotor) return;
+        if (!leftMotor || !rightMotor) return;
         if (vMax == 0 || totalValue == 0) {
             stop(Braking.Hold);
             return;
