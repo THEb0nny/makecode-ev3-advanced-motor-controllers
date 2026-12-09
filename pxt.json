@@ -15,7 +15,8 @@
         "enums.ts",
         "motors.ts",
         "_locales/ru/adv-motor-controllers-strings.json",
-        "_locales/ru/adv-motor-controllers-jsdoc-strings.json"
+        "_locales/ru/adv-motor-controllers-jsdoc-strings.json",
+        "_locales/ru/README.md"
     ],
     "testFiles": [
         "test.ts"
