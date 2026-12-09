@@ -63,7 +63,7 @@ namespace advmotctrls {
     //% blockId=GetErrorSyncMotors
     //% block="get error sync chassis at eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
     //% weight=99
-    //% group="Chassis sync at different speeds"
+    //% group="Motors sync"
     //% inlineInputMode=inline
     //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-error-sync-motors
     export function getErrorSyncMotors(eLeft: number, eRight: number, vLeft: number, vRight: number): number {
@@ -79,7 +79,7 @@ namespace advmotctrls {
     //% blockId=GetPwrSyncMotors
     //% block="get pwr sync chassis at u = $u vLeft = $vLeft vRight = $vRight"
     //% weight=98
-    //% group="Chassis sync at different speeds"
+    //% group="Motors sync"
     //% inlineInputMode=inline
     //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/get-pwr-sync-motors
     export function getPwrSyncMotors(u: number, vLeft: number, vRight: number): MotorsPower {
@@ -103,7 +103,7 @@ namespace advmotctrls {
     //% blockId=AccOneEncConfig
     //% block="config motor acceleration minPwr = $minPwr maxPwr = $maxPwr|accelValue = $accelValue decelValue = $decelValue totalValue = $totalValue|isNeg $isNeg"
     //% weight=89
-    //% group="Motor acceleration/deceleration"
+    //% group="Motor accel/decel"
     //% inlineInputMode=inline
     //% minPwr.shadow=motorSpeedPicker
     //% maxPwr.shadow=motorSpeedPicker
@@ -125,7 +125,7 @@ namespace advmotctrls {
     //% blockId=AccOneEncCompute
     //% block="compute accel/deceleration motor at enc = $enc"
     //% weight=88
-    //% group="Motor acceleration/deceleration"
+    //% group="Motor accel/decel"
     //% inlineInputMode=inline
     //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-one-enc-compute
     export function accOneEncCompute(enc: number): AccelMotor {
@@ -165,7 +165,7 @@ namespace advmotctrls {
     //% blockId=AccTwoEncLinearMotionConfig
     //% block="config accel/deceleration chassis at startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
     //% weight=79
-    //% group="Chassis sync with acceleration/deceleration"
+    //% group="Chassis accel/decel"
     //% inlineInputMode=inline
     //% startPwr.shadow=motorSpeedPicker
     //% maxPwr.shadow=motorSpeedPicker
@@ -190,7 +190,7 @@ namespace advmotctrls {
     //% blockId=AccTwoEncLinearMotionCompute
     //% block="compute accel/deceleration chassis at eLeft = $eLeft eRight = $eRight"
     //% weight=78
-    //% group="Chassis sync with acceleration/deceleration"
+    //% group="Chassis accel/decel"
     //% inlineInputMode=inline
     //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-linear-motion-compute
     export function accTwoEncLinearMotionCompute(eLeft: number, eRight: number): AccelMotor {
@@ -234,7 +234,7 @@ namespace advmotctrls {
     //% blockId=AccTwoEncComplexMotionConfig
     //% block="config accel/deceleration chassis at startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
     //% weight=69
-    //% group="Chassis sync with acceleration/deceleration"
+    //% group="Chassis accel/decel"
     //% inlineInputMode=inline
     //% startingPwr.shadow=motorSpeedPicker
     //% maxPwrLeft.shadow=motorSpeedPicker
@@ -306,7 +306,7 @@ namespace advmotctrls {
     //% blockId=AccTwoEncComplexMotionCompute
     //% block="compute accel/deceleration chassis with different max speeds at eLeft = $eLeft eRight = $eRight"
     //% weight=68
-    //% group="Chassis sync with acceleration/deceleration"
+    //% group="Chassis accel/decel"
     //% inlineInputMode=inline
     //% help=github:theb0nny/makecode-ev3-advanced-motor-controllers/docs/advmotctrls/acc-two-enc-complex-motion-compute
     export function accTwoEncComplexMotionCompute(eLeft: number, eRight: number): AccelMotors {
