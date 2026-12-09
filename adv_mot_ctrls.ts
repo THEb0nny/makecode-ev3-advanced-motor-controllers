@@ -6,7 +6,7 @@
 //% block="AdvMotCtrls"
 //% color="#02ab38"
 //% icon="\uf3fd"
-//% weight=50
+//% weight=99
 //% advanced=true
 namespace advmotctrls {
     // Синхронизация колёс по соотношению скоростей
