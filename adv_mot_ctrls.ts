@@ -58,7 +58,6 @@ namespace advmotctrls {
      */
     //% blockId="GetErrorSyncMotors"
     //% block="get error sync chassis at eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
-    //% block.loc.ru="получить ошибку синхронизации шасси при eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
     //% inlineInputMode="inline"
     //% weight="99"
     //% group="Chassis sync at different speeds"
@@ -74,7 +73,6 @@ namespace advmotctrls {
      */
     //% blockId="GetPwrSyncMotors"
     //% block="get pwr sync chassis at u = $u vLeft = $vLeft vRight = $vRight"
-    //% block.loc.ru="получить скорости синхронизации шасси при u = $u vLeft = $vLeft vRight = $vRight"
     //% inlineInputMode="inline"
     //% weight="98"
     //% group="Chassis sync at different speeds"
@@ -98,7 +96,6 @@ namespace advmotctrls {
      */
     //% blockId="AccOneEncConfig"
     //% block="config motor acceleration minPwr = $minPwr maxPwr = $maxPwr|accelValue = $accelValue decelValue = $decelValue totalValue = $totalValue|isNeg $isNeg"
-    //% block.loc.ru="конфигурация ускорения мотора minPwr = $minPwr maxPwr = $maxPwr|accelValue = $accelValue decelValue = $decelValue totalValue = $totalValue|isNeg $isNeg"
     //% inlineInputMode="inline"
     //% minPwr.shadow="motorSpeedPicker"
     //% maxPwr.shadow="motorSpeedPicker"
@@ -120,7 +117,6 @@ namespace advmotctrls {
      */
     //% blockId="AccOneEncCompute"
     //% block="compute accel/deceleration motor at enc = $enc"
-    //% block.loc.ru="рассчитать ускорение/замедление управления мотора при enc = $enc"
     //% inlineInputMode="inline"
     //% weight="88"
     //% group="Motor acceleration/deceleration"
@@ -160,7 +156,6 @@ namespace advmotctrls {
      */
     //% blockId="AccTwoEncLinearMotionConfig"
     //% block="config accel/deceleration chassis at startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
-    //% block.loc.ru="конфигурация ускорения/замедления управления шасси при startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
     //% inlineInputMode="inline"
     //% startPwr.shadow="motorSpeedPicker"
     //% maxPwr.shadow="motorSpeedPicker"
@@ -185,7 +180,6 @@ namespace advmotctrls {
      */
     //% blockId="AccTwoEncLinearMotionCompute"
     //% block="compute accel/deceleration chassis at eLeft = $eLeft eRight = $eRight"
-    //% block.loc.ru="рассчитать ускорение/замедление управления шасси при eLeft = $eLeft eRight = $eRight"
     //% inlineInputMode="inline"
     //% weight="78"
     //% group="Chassis sync with acceleration/deceleration"
@@ -229,7 +223,6 @@ namespace advmotctrls {
      */
     //% blockId="AccTwoEncComplexMotionConfig"
     //% block="config accel/deceleration chassis at startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
-    //% block.loc.ru="конфигурация ускорения/замедления шасси при startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
     //% inlineInputMode="inline"
     //% startingPwr.shadow="motorSpeedPicker"
     //% maxPwrLeft.shadow="motorSpeedPicker"
@@ -301,7 +294,6 @@ namespace advmotctrls {
      */
     //% blockId="AccTwoEncComplexMotionCompute"
     //% block="compute accel/deceleration chassis with different max speeds at eLeft = $eLeft eRight = $eRight"
-    //% block.loc.ru="рассчитать ускорение/замедление управления шасси с разными макс скоростями при eLeft = $eLeft eRight = $eRight"
     //% inlineInputMode="inline"
     //% weight="68"
     //% group="Chassis sync with acceleration/deceleration"

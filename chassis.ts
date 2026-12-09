@@ -3,7 +3,6 @@
  * Шасси робота с дифференциальным приводом.
  */
 //% block="Chassis"
-//% block.loc.ru="Шасси"
 //% color="#02909D" weight="88" icon="\uf1b9"
 namespace chassis {
 
@@ -127,7 +126,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetMotors"
     //% block="set motors to chassis $newLeftMotors $newRightMotors|at reverse $setLeftMotReverse $setRightMotReverse"
-    //% block.loc.ru="установить моторы шасси $newLeftMotors $newRightMotors|с реверсом $setLeftMotReverse $setRightMotReverse"
     //% newLeftMotors.fieldEditor="motors"
     //% newLeftMotors.fieldOptions.decompileLiterals="1"
     //% newRightMotors.fieldEditor="motors"
@@ -160,7 +158,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetSpeedRegulated"
     //% block="set speed regulated motors to chassis $regulated"
-    //% block.loc.ru="установить регулирование скоростей моторов шасси $regulated"
     //% regulated.shadow="toggleOnOff"
     //% inlineInputMode="inline"
     //% weight="97"
@@ -179,7 +176,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetBrakeSettleTime"
     //% block="set settle time after brake $settleTime ms"
-    //% block.loc.ru="установить время стабилизации после остановки $settleTime мсек"
     //% inlineInputMode="inline"
     //% weight="96"
     //% group="Setup"
@@ -198,7 +194,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetSyncRegulatorGains"
     //% block="set chassis sync pid gains Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
-    //% block.loc.ru="установить коэффициенты синхронизации шасси Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
     //% inlineInputMode="inline"
     //% expandableArgumentMode="toggle"
     //% weight="95"
@@ -241,7 +236,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetWheelDiametr"
     //% block="set wheel diameter = $diametr mm"
-    //% block.loc.ru="установить диаметр колёс шасси = $diametr мм"
     //% weight="95" blockGap="8"
     //% group="Wheels"
     export function setWheelDiametr(diametr: number) {
@@ -254,7 +248,6 @@ namespace chassis {
      */
     //% blockId="ChassisGetWheelDiametr"
     //% block="get wheel diameter in mm"
-    //% block.loc.ru="диаметр колёс шасси в мм"
     //% weight="94"
     //% group="Wheels"
     export function getWheelDiametr(): number {
@@ -268,7 +261,6 @@ namespace chassis {
      */
     //% blockId="ChassisSetBaseLength"
     //% block="set base length = $length mm"
-    //% block.loc.ru="установить размер колеи шасси = $length мм"
     //% weight="93" blockGap="8"
     //% group="Wheelbase"
     export function setBaseLength(length: number) {
@@ -281,7 +273,6 @@ namespace chassis {
      */
     //% blockId="ChassisGetBaseLength"
     //% block="get base length in mm"
-    //% block.loc.ru="размер колеи шасси в мм"
     //% weight="92"
     //% group="Wheelbase"
     export function getBaseLength() {
@@ -296,7 +287,6 @@ namespace chassis {
      */
     //% blockId="ChassisStop"
     //% block="chassis stop||hold $setBrake|settle time $settleTime"
-    //% block.loc.ru="остановить шасси||удержание $setBrake|время стабилизации $settleTime"
     //% inlineInputMode="inline"
     //% expandableArgumentMode="toggle"
     //% weight="99"
@@ -366,7 +356,6 @@ namespace chassis {
      */
     //% blockId="ChassisSteeringCommand"
     //% block="steering command in direction $turnRatio at $speed\\%"
-    //% block.loc.ru="рулевое управление по направлению $turnRatio на $speed\\%"
     //% inlineInputMode="inline"
     //% turnRatio.shadow="motorTurnRatioPicker"
     //% speed.shadow="motorSpeedPicker"
@@ -387,7 +376,6 @@ namespace chassis {
      */
     //% blockId="ChassisSyncMovement"
     //% block="sync chassis movement at $vLeft\\% $vRight\\% for value = $value $unit braking $braking"
-    //% block.loc.ru="синхронизированное управление шасси с $vLeft\\% $vRight\\% на $value $unit торможение $braking"
     //% inlineInputMode="inline"
     //% vLeft.shadow="motorSpeedPicker"
     //% vRight.shadow="motorSpeedPicker"
@@ -469,7 +457,6 @@ namespace chassis {
      */
     //% blockId="ChassisSyncSteeringMovement"
     //% block="sync chassis movement in direction $turnRatio at $speed\\% for value = $value $unit braking $braking"
-    //% block.loc.ru="синхронизированное управление шасси по направлению $turnRatio с $speed\\% при $value $unit торможение $braking"
     //% inlineInputMode="inline"
     //% turnRatio.shadow="motorTurnRatioPicker"
     //% speed.shadow="motorSpeedPicker"
@@ -529,7 +516,6 @@ namespace chassis {
      */
     //% blockId="ChassisSyncLinearRampMovement"
     //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
-    //% block.loc.ru="синхронизированное линейное движение шасси с ускорением на старте $vStart\\% макс $vMax\\% финише $vFinish\\% на расстояние $totalValue ускорения $accelValue замедления $decelValue"
     //% inlineInputMode="inline"
     //% vStart.shadow="motorSpeedPicker"
     //% vMax.shadow="motorSpeedPicker"
@@ -578,7 +564,6 @@ namespace chassis {
      */
     //% blockId="ChassisDrive"
     //% block="drive at $speed cm/s turning $rotationSpeed deg/s for $distance $unit"
-    //% block.loc.ru="движение $speed см/с поворотом $rotationSpeed град/с на дистанцию $distance $unit"
     //% inlineInputMode="inline"
     //% weight="99" blockGap="8"
     //% rotationSpeed.min="-3200" rotationSpeed.max="3200"
