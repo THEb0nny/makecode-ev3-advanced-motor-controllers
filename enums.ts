@@ -21,7 +21,7 @@ const enum WheelPivot {
 
 // Перечислении о типах торможения моторам
 const enum Braking {
-    //% block="break at hold"
+    //% block="brake at hold"
     //% block.loc.ru="тормоз с удержанием"
     Hold,
     //% block="coast"
@@ -31,7 +31,7 @@ const enum Braking {
 
 // Перечислении о вариантах торможения при движении
 const enum MotionBraking {
-    //% block="break at hold"
+    //% block="brake at hold"
     //% block.loc.ru="тормоз с удержанием"
     Hold,
     //% block="coast"

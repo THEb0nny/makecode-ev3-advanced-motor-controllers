@@ -13,7 +13,9 @@
         "adv_mot_ctrls.ts",
         "chassis.ts",
         "enums.ts",
-        "motors.ts"
+        "motors.ts",
+        "_locales/ru/adv-motor-controllers-strings.json",
+        "_locales/ru/adv-motor-controllers-jsdoc-strings.json"
     ],
     "testFiles": [
         "test.ts"

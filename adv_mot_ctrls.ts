@@ -49,35 +49,35 @@ namespace advmotctrls {
     let accMotorsComplexMotionIsNeg = { left: false, right: false };
     
     /**
-     * Посчитать ошибку синхронизации моторов шассии с использованием значений с энкодеров и с учётом необходимых скоростей (мощностей) для моторов.
-     * Возвращает число ошибки для регулятора.
-     * @param eLeft входное значение энкодера левого мотора, eg: 0
-     * @param eRight входное значение энкодера правого мотора, eg: 0
-     * @param vLeft входное значение скорости (мощности) левого мотора, eg: 50
-     * @param vRight входное значение скорости (мощности) правого мотора, eg: 50
+     * Compute chassis motor synchronization error from encoder values and target motor speeds (powers).
+     * Returns the error value for the controller.
+     * @param eLeft left motor encoder value, eg: 0
+     * @param eRight right motor encoder value, eg: 0
+     * @param vLeft left motor target speed (power), eg: 50
+     * @param vRight right motor target speed (power), eg: 50
      */
     //% blockId="GetErrorSyncMotors"
-    //% block="get error sync сhassis at eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
+    //% block="get error sync chassis at eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
     //% block.loc.ru="получить ошибку синхронизации шасси при eLeft = $eLeft eRight = $eRight vLeft = $vLeft vRight = $vRight"
     //% inlineInputMode="inline"
     //% weight="99"
-    //% group="Синхронизация шасси на разных скоростях"
+    //% group="Chassis sync at different speeds"
     export function getErrorSyncMotors(eLeft: number, eRight: number, vLeft: number, vRight: number): number {
         return (vRight * eLeft) - (vLeft * eRight);
     }
 
     /**
-     * Получить скорости (мощности) для моторов по u воздействию регулятора и с необходимыми скоростями (мощностями).
-     * @param u входное значение с регулятора, eg: 0
-     * @param vLeft входное значение скорости (мощности) левого мотора, eg: 50
-     * @param vRight входное значение скорости (мощности) правого мотора, eg: 50
+     * Compute motor powers from controller output u and target motor speeds (powers).
+     * @param u controller output value, eg: 0
+     * @param vLeft left motor target speed (power), eg: 50
+     * @param vRight right motor target speed (power), eg: 50
      */
     //% blockId="GetPwrSyncMotors"
-    //% block="get pwr sync сhassis at u = $u vLeft = $vLeft vRight = $vRight"
+    //% block="get pwr sync chassis at u = $u vLeft = $vLeft vRight = $vRight"
     //% block.loc.ru="получить скорости синхронизации шасси при u = $u vLeft = $vLeft vRight = $vRight"
     //% inlineInputMode="inline"
     //% weight="98"
-    //% group="Синхронизация шасси на разных скоростях"
+    //% group="Chassis sync at different speeds"
     export function getPwrSyncMotors(u: number, vLeft: number, vRight: number): MotorsPower {
         const pLeft = vLeft - (Math.abs(vRight + 1) - Math.abs(vRight)) * u;
         const pRight = vRight + (Math.abs(vLeft + 1) - Math.abs(vLeft)) * u;
@@ -88,13 +88,13 @@ namespace advmotctrls {
     }
 
     /**
-     * Конфигурация ускорения и замедления одного мотора.
-     * @param minPwr входное значение скорости (мощности) на старте, eg: 20
-     * @param maxPwr входное значение максимальной скорости (мощности), eg: 50
-     * @param totalValue значение всей дистанции, eg: 500
-     * @param accelValue значение дистанции ускорения, eg: 150
-     * @param decelValue значение дистанции замедления, eg: 150
-     * @param isNeg вращение в противоположную сторону, eg: false
+     * Configure acceleration and deceleration for a single motor.
+     * @param minPwr starting speed (power), eg: 20
+     * @param maxPwr maximum speed (power), eg: 50
+     * @param totalValue total distance in encoder ticks, eg: 500
+     * @param accelValue acceleration distance in encoder ticks, eg: 150
+     * @param decelValue deceleration distance in encoder ticks, eg: 150
+     * @param isNeg reverse direction, eg: false
      */
     //% blockId="AccOneEncConfig"
     //% block="config motor acceleration minPwr = $minPwr maxPwr = $maxPwr|accelValue = $accelValue decelValue = $decelValue totalValue = $totalValue|isNeg $isNeg"
@@ -104,7 +104,7 @@ namespace advmotctrls {
     //% maxPwr.shadow="motorSpeedPicker"
     //% isNeg.shadow="toggleOnOff"
     //% weight="89"
-    //% group="Ускорение/замедлениие мотора"
+    //% group="Motor acceleration/deceleration"
     export function accOneEncConfig(minPwr: number, maxPwr: number, totalValue: number, accelValue: number, decelValue: number, isNeg: boolean) {
         accMotorMinPwr = Math.abs(minPwr);
         accMotorMaxPwr = Math.abs(maxPwr);
@@ -115,15 +115,15 @@ namespace advmotctrls {
     }
     
     /**
-     * Расчёт ускорения/замедления для одного мотора.
-     * @param enc входное значение энкодера мотора, eg: 0
+     * Compute acceleration/deceleration power for a single motor.
+     * @param enc motor encoder value, eg: 0
      */
     //% blockId="AccOneEncCompute"
     //% block="compute accel/deceleration motor at enc = $enc"
-    //% block.loc.ru="расчитать ускорение/замедление управления мотора при enc = $enc"
+    //% block.loc.ru="рассчитать ускорение/замедление управления мотора при enc = $enc"
     //% inlineInputMode="inline"
     //% weight="88"
-    //% group="Ускорение/замедлениие мотора"
+    //% group="Motor acceleration/deceleration"
     export function accOneEncCompute(enc: number): AccelMotor {
         let done = false;
         let pwrOut = 0;
@@ -149,25 +149,25 @@ namespace advmotctrls {
     }
 
     /**
-     * Конфигурация ускорения и замедления шассии двух моторов.
-     * @param startPwr входное значение скорости (мощности) на старте, eg: 20
-     * @param maxPwr входное значение максимальной скорости (мощности), eg: 50
-     * @param endPwr входное значение скорости (мощности) при замедлении, eg: 20
-     * @param totalValue значение всей дистанции, eg: 500
-     * @param accelValue значение дистанции ускорения, eg: 150
-     * @param decelValue значение дистанции замедления, eg: 150
-     * @param isNeg вращение в противоположную сторону, eg: false
+     * Configure linear acceleration and deceleration for a two-motor chassis.
+     * @param startPwr starting speed (power), eg: 20
+     * @param maxPwr maximum speed (power), eg: 50
+     * @param endPwr finishing speed (power) during deceleration, eg: 20
+     * @param totalValue total distance in encoder ticks, eg: 500
+     * @param accelValue acceleration distance in encoder ticks, eg: 150
+     * @param decelValue deceleration distance in encoder ticks, eg: 150
+     * @param isNeg reverse direction, eg: false
      */
     //% blockId="AccTwoEncLinearMotionConfig"
     //% block="config accel/deceleration chassis at startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
-    //% block.loc.ru="конфигурирация ускорения/замедления управления шасси при startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
+    //% block.loc.ru="конфигурация ускорения/замедления управления шасси при startPwr = $startPwr maxPwr = $maxPwr endPwr = $endPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNeg $isNeg"
     //% inlineInputMode="inline"
     //% startPwr.shadow="motorSpeedPicker"
     //% maxPwr.shadow="motorSpeedPicker"
     //% endPwr.shadow="motorSpeedPicker"
     //% isNeg.shadow="toggleOnOff"
     //% weight="79"
-    //% group="Синхронизация шасси с ускорением/замедлением"
+    //% group="Chassis sync with acceleration/deceleration"
     export function accTwoEncLinearMotionConfig(startPwr: number, maxPwr: number, endPwr: number, totalValue: number, accelValue: number, decelValue: number, isNeg: boolean) {
         accMotorsStartingPwr = Math.abs(startPwr);
         accMotorsMaxPwr = Math.abs(maxPwr);
@@ -179,16 +179,16 @@ namespace advmotctrls {
     }
 
     /**
-     * Расчёт ускорения/замедления для двух моторов.
-     * @param eLeft входное значение энкодера левого мотора, eg: 0
-     * @param eRight входное значение энкодера правого мотора, eg: 0
+     * Compute linear acceleration/deceleration power for two motors.
+     * @param eLeft left motor encoder value, eg: 0
+     * @param eRight right motor encoder value, eg: 0
      */
     //% blockId="AccTwoEncLinearMotionCompute"
     //% block="compute accel/deceleration chassis at eLeft = $eLeft eRight = $eRight"
-    //% block.loc.ru="расчитать ускорение/замедление управления шасси при eLeft = $eLeft eRight = $eRight"
+    //% block.loc.ru="рассчитать ускорение/замедление управления шасси при eLeft = $eLeft eRight = $eRight"
     //% inlineInputMode="inline"
     //% weight="78"
-    //% group="Синхронизация шасси с ускорением/замедлением"
+    //% group="Chassis sync with acceleration/deceleration"
     export function accTwoEncLinearMotionCompute(eLeft: number, eRight: number): AccelMotor {
         let done = false;
         let pwrOut = 0;
@@ -216,27 +216,27 @@ namespace advmotctrls {
     }
 
     /**
-     * Конфигурация ускорения и замедления шасси двух моторов с разными максимальными скоростями.
-     * @param startingPwr входное значение скорости (мощности) моторов на старте, eg: 20
-     * @param maxPwrLeft входное значение максимальной скорости (мощности) левого мотора, eg: 50
-     * @param maxPwrRight входное значение максимальной скорости (мощности) правого мотора, eg: 75
-     * @param finishingPwr входное значение скорости (мощности) моторов при замедлении, eg: 20
-     * @param totalValue значение всей дистанции, eg: 500
-     * @param accelValue значение дистанции ускорения, eg: 100
-     * @param decelValue значение дистанции замедления, eg: 150
-     * @param isNegLeft вращение в противоположную сторону левого мотора, eg: false
-     * @param isNegRight вращение в противоположную сторону правого мотора, eg: false
+     * Configure acceleration and deceleration for a two-motor chassis with different max speeds.
+     * @param startingPwr starting motor speed (power), eg: 20
+     * @param maxPwrLeft left motor max speed (power), eg: 50
+     * @param maxPwrRight right motor max speed (power), eg: 75
+     * @param finishingPwr finishing motor speed (power) during deceleration, eg: 20
+     * @param totalValue total distance in encoder ticks, eg: 500
+     * @param accelValue acceleration distance in encoder ticks, eg: 100
+     * @param decelValue deceleration distance in encoder ticks, eg: 150
+     * @param isNegLeft reverse direction for left motor, eg: false
+     * @param isNegRight reverse direction for right motor, eg: false
      */
     //% blockId="AccTwoEncComplexMotionConfig"
     //% block="config accel/deceleration chassis at startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
-    //% block.loc.ru="конфигурирация ускорения/замедления шасси при startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
+    //% block.loc.ru="конфигурация ускорения/замедления шасси при startingPwr = $startingPwr maxPwrLeft = $maxPwrLeft maxPwrRight = $maxPwrRight finishingPwr = $finishingPwr|totalValue = $totalValue accelValue = $accelValue decelValue = $decelValue|isNegLeft $isNegLeft isNegRight $isNegRight"
     //% inlineInputMode="inline"
     //% startingPwr.shadow="motorSpeedPicker"
     //% maxPwrLeft.shadow="motorSpeedPicker"
     //% maxPwrRight.shadow="motorSpeedPicker"
     //% finishingPwr.shadow="motorSpeedPicker"
     //% weight="69"
-    //% group="Синхронизация шасси с ускорением/замедлением"
+    //% group="Chassis sync with acceleration/deceleration"
     export function accTwoEncComplexMotionConfig(startingPwr: number, maxPwrLeft: number, maxPwrRight: number, finishingPwr: number, totalValue: number, accelValue: number, decelValue: number, isNegLeft: boolean, isNegRight: boolean) {
         const absStartingPwr = Math.abs(startingPwr);
         const absMaxLeft = Math.abs(maxPwrLeft);
@@ -295,16 +295,16 @@ namespace advmotctrls {
     }
 
     /**
-     * Расчёт ускорения/замедления для двух моторов с разными максимальными скоростями (мощностями).
-     * @param eLeft входное значение энкодера левого мотора, eg: 0
-     * @param eRight входное значение энкодера правого мотора, eg: 0
+     * Compute acceleration/deceleration powers for two motors with different max speeds.
+     * @param eLeft left motor encoder value, eg: 0
+     * @param eRight right motor encoder value, eg: 0
      */
     //% blockId="AccTwoEncComplexMotionCompute"
-    //% block="compute accel/deceleration chassis at with different max speeds eLeft = $eLeft eRight = $eRight"
-    //% block.loc.ru="расчитать ускорение/замедление управления шасси с разными макс скоростями при eLeft = $eLeft eRight = $eRight"
+    //% block="compute accel/deceleration chassis with different max speeds at eLeft = $eLeft eRight = $eRight"
+    //% block.loc.ru="рассчитать ускорение/замедление управления шасси с разными макс скоростями при eLeft = $eLeft eRight = $eRight"
     //% inlineInputMode="inline"
     //% weight="68"
-    //% group="Синхронизация шасси с ускорением/замедлением"
+    //% group="Chassis sync with acceleration/deceleration"
     export function accTwoEncComplexMotionCompute(eLeft: number, eRight: number): AccelMotors {
         const profileLeft = accTwoEncComplexMotionComputeMotorProfile(
             eLeft,

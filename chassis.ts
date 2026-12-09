@@ -119,11 +119,11 @@ namespace chassis {
     */
 
     /**
-     * Устанавливает двигатели, используемые шасси. При необходимости вы можете сразу же установить реверс моторам.
-     * @param newLeftMotors левый двигатель в шасси, eg: motors.largeB
-     * @param newRightMotors правый двигатель в шасси, eg: motors.largeC
-     * @param setLeftMotReverse свойство реверса левого двигателя, eg: false
-     * @param setRightMotReverse свойство реверса правого двигателя, eg: false
+     * Set the motors used by the chassis. You can also configure motor inversion here.
+     * @param newLeftMotors left motor of the chassis, eg: motors.largeB
+     * @param newRightMotors right motor of the chassis, eg: motors.largeC
+     * @param setLeftMotReverse reverse left motor direction, eg: false
+     * @param setRightMotReverse reverse right motor direction, eg: false
      */
     //% blockId="ChassisSetMotors"
     //% block="set motors to chassis $newLeftMotors $newRightMotors|at reverse $setLeftMotReverse $setRightMotReverse"
@@ -137,7 +137,7 @@ namespace chassis {
     //% inlineInputMode="inline"
     //% expandableArgumentMode="disabled"
     //% weight="98"
-    //% group="Установить"
+    //% group="Setup"
     export function setMotors(newLeftMotors: motors.Motor, newRightMotors: motors.Motor, setLeftMotReverse: boolean, setRightMotReverse: boolean) {
         if (newLeftMotors == newRightMotors) {
             console.log("Error: the same motor is specified for the left and right motors!");
@@ -154,9 +154,9 @@ namespace chassis {
     }
 
     /**
-     * Установить регулирование скоростей уровня прошивки для моторов шасси. Изначально выключено.
-     * Если выключено, тогда мы управляем мощностью моторов.
-     * @param regulated регулирование скорости, eg: false
+     * Enable or disable firmware-level speed regulation for chassis motors. Disabled by default.
+     * When disabled, motors are controlled by raw power.
+     * @param regulated speed regulation state, eg: false
      */
     //% blockId="ChassisSetSpeedRegulated"
     //% block="set speed regulated motors to chassis $regulated"
@@ -164,7 +164,7 @@ namespace chassis {
     //% regulated.shadow="toggleOnOff"
     //% inlineInputMode="inline"
     //% weight="97"
-    //% group="Установить"
+    //% group="Setup"
     //% blockHidden="true"
     export function setSpeedRegulated(regulated: boolean) {
         leftMotor.setRegulated(regulated);
@@ -172,37 +172,37 @@ namespace chassis {
     }
 
     /**
-     * Установить время стабилизации тормоза шасси после торможения в мсек.
-     * При слишком маленьком времени могут появиться проблемы с функциями регулирования шасси. Например, робот не сможет повернуться на заданный угол.
-     * Значение settleTime всегда должны быть положительными (отрицательные значения будут взяты по модулю).
-     * @param settleTime время стабилизации шасси в мсек, eg: 50
+     * Set the settle time after braking the chassis in ms.
+     * Too small a value may cause issues with chassis regulation functions (e.g. incomplete turns).
+     * Negative values are converted to their absolute value.
+     * @param settleTime chassis settle time in ms, eg: 50
      */
     //% blockId="ChassisSetBrakeSettleTime"
-    //% block="set settle time after break $settleTime ms"
+    //% block="set settle time after brake $settleTime ms"
     //% block.loc.ru="установить время стабилизации после остановки $settleTime мсек"
     //% inlineInputMode="inline"
     //% weight="96"
-    //% group="Установить"
+    //% group="Setup"
     export function setBrakeSettleTime(settleTime: number) {
         if (settleTime < 0) console.log("Warning: settleTime is negative. Using absolute value.");
         brakeSettleTime = Math.abs(settleTime);
     }
 
     /**
-     * Установите управляющие значения синхронизации шасси.
-     * Значения Kp, Ki, Kd, Kf должны быть положительными (отрицательные значения будут взяты по модулю).
-     * @param Kp значение синхронизации Kp, eg: 0.03
-     * @param Ki значение синхронизации Ki, eg: 0
-     * @param Kd значение синхронизации Kd, eg: 0.5
-     * @param Kf значение фильтра дифференциального регулятора синхронизации, eg: 0
-    */
+     * Set the chassis synchronization PID controller gains.
+     * Kp, Ki, Kd, Kf must be positive (negative values are converted to their absolute value).
+     * @param Kp proportional gain, eg: 0.03
+     * @param Ki integral gain, eg: 0
+     * @param Kd derivative gain, eg: 0.5
+     * @param Kf derivative filter coefficient, eg: 0
+     */
     //% blockId="ChassisSetSyncRegulatorGains"
     //% block="set chassis sync pid gains Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
-    //% block.loc.ru="установить коэффиценты синхронизации шасси Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
+    //% block.loc.ru="установить коэффициенты синхронизации шасси Kp = $Kp Ki = $Ki Kd = $Kd||Kf = $Kf"
     //% inlineInputMode="inline"
     //% expandableArgumentMode="toggle"
     //% weight="95"
-    //% group="Установить"
+    //% group="Setup"
     export function setSyncRegulatorGains(Kp: number, Ki: number, Kd: number, Kf?: number) {
         if (Kp < 0) console.log("Warning: Kp is negative. Using absolute value.");
         if (Ki < 0) console.log("Warning: Ki is negative. Using absolute value.");
@@ -235,64 +235,64 @@ namespace chassis {
     }
 
     /**
-     * Задает диаметр колеса в мм.
-     * Значение diametr должно быть положительным (отрицательное значение будет взято по модулю).
-     * @param diametr диаметр колеса, eg: 56
+     * Set the wheel diameter in mm.
+     * Negative values are converted to their absolute value.
+     * @param diametr wheel diameter in mm, eg: 56
      */
-    //% blockId="ChassisSetWheelВiametr"
-    //% block="set wheel diametr = $diametr mm"
+    //% blockId="ChassisSetWheelDiametr"
+    //% block="set wheel diameter = $diametr mm"
     //% block.loc.ru="установить диаметр колёс шасси = $diametr мм"
     //% weight="95" blockGap="8"
-    //% group="Колёса"
+    //% group="Wheels"
     export function setWheelDiametr(diametr: number) {
         if (diametr < 0) console.log("Warning: diametr is negative, using absolute value.");
         wheelDiametr = Math.abs(diametr);
     }
 
     /**
-     * Возвращает диаметр колеса.
+     * Get the wheel diameter in mm.
      */
     //% blockId="ChassisGetWheelDiametr"
-    //% block="get wheel diametr in mm"
+    //% block="get wheel diameter in mm"
     //% block.loc.ru="диаметр колёс шасси в мм"
     //% weight="94"
-    //% group="Колёса"
+    //% group="Wheels"
     export function getWheelDiametr(): number {
         return wheelDiametr;
     }
 
     /**
-     * Устанавливает длину базы (колеи) в мм.
-     * Значение length должно быть положительным (отрицательное значение будет взято по модулю).
-     * @param length расстояние между центрами колёс в мм, eg: 130
+     * Set the wheelbase length (track width) in mm.
+     * Negative values are converted to their absolute value.
+     * @param length distance between wheel centers in mm, eg: 130
      */
     //% blockId="ChassisSetBaseLength"
     //% block="set base length = $length mm"
     //% block.loc.ru="установить размер колеи шасси = $length мм"
     //% weight="93" blockGap="8"
-    //% group="Колея"
+    //% group="Wheelbase"
     export function setBaseLength(length: number) {
         if (length < 0) console.log("Warning: length is negative. Using absolute value.");
         baseLength = Math.abs(length);
     }
 
     /**
-     * Получить длину базы (колеи) в мм.
+     * Get the wheelbase length (track width) in mm.
      */
     //% blockId="ChassisGetBaseLength"
     //% block="get base length in mm"
     //% block.loc.ru="размер колеи шасси в мм"
     //% weight="92"
-    //% group="Колея"
+    //% group="Wheelbase"
     export function getBaseLength() {
         return baseLength;
     }
 
     /**
-     * Отключите двигатели шасси.
-     * Значение settleTime всегда должно быть положительным (отрицательное значение будет взято по модулю).
-     * @param setBrake удерживайте двигатели при торможении, если не установить, то состояние торможение не меняется с прошлого раза, eg: Braking.Hold
-     * @param settleTime время для стабилизации шасси после остановки, eg: 100
+     * Stop the chassis motors.
+     * Negative settleTime values are converted to their absolute value.
+     * @param setBrake braking mode (if omitted, keeps the previous setting), eg: Braking.Hold
+     * @param settleTime settle time after stopping in ms, eg: 100
      */
     //% blockId="ChassisStop"
     //% block="chassis stop||hold $setBrake|settle time $settleTime"
@@ -360,9 +360,9 @@ namespace chassis {
     }
 
     /**
-     * Команда рулевого управления моторами шасси.
-     * @param turnRatio рулевой параметр, если больше 0, то поворачиваем вправо, а если меньше, то влево, eg: 0
-     * @param speed скорость (мощность) движения, eg: 50
+     * Steer the chassis motors at a given turn ratio and speed.
+     * @param turnRatio steering ratio (> 0 turns right, < 0 turns left), eg: 0
+     * @param speed driving speed (power), eg: 50
      */
     //% blockId="ChassisSteeringCommand"
     //% block="steering command in direction $turnRatio at $speed\\%"
@@ -378,12 +378,12 @@ namespace chassis {
     }
     
     /**
-     * Синхронизация двигателей в шасси с настройкой скоростей для каждого двигателя.
-     * @param vLeft входное значение частоты вращения левого двигателя, eg: 50
-     * @param vRight входное значение частоты вращения правого двигателя, eg: 50
-     * @param value размерность вращения, eg: 500
-     * @param unit значение единицы измерения, eg: MoveUnit.Degrees
-     * @param braking тип торможения, eg: MotionBraking.Hold
+     * Synchronized chassis movement with individual speeds for each motor.
+     * @param vLeft left motor speed (power), eg: 50
+     * @param vRight right motor speed (power), eg: 50
+     * @param value rotation or duration value, eg: 500
+     * @param unit measurement unit, eg: MoveUnit.Degrees
+     * @param braking braking mode, eg: MotionBraking.Hold
      */
     //% blockId="ChassisSyncMovement"
     //% block="sync chassis movement at $vLeft\\% $vRight\\% for value = $value $unit braking $braking"
@@ -392,8 +392,8 @@ namespace chassis {
     //% vLeft.shadow="motorSpeedPicker"
     //% vRight.shadow="motorSpeedPicker"
     //% weight="98" blockGap="8"
-    //% subcategory="Движение"
-    //% group="Синхронизированное движение"
+    //% subcategory="Movement"
+    //% group="Synchronized movement"
     export function syncMovement(vLeft: number, vRight: number, value: number, unit: MoveUnit, braking: MotionBraking) {
         if (!leftMotor || !rightMotor) return;
         if (vLeft == 0 && vRight == 0 ||
@@ -460,12 +460,12 @@ namespace chassis {
     }
 
     /**
-     * Синхронизация двигателей в шасси с установкой скоростей (мощностей) для каждого двигателя.
-     * @param turnRatio рулевой параметр, если больше 0, то поворачиваем вправо, а если меньше, то влево, eg: 0
-     * @param speed входное значение скорости (мощности), eg: 50
-     * @param value размерность вращения, eg: 500
-     * @param unit значение единицы измерения, eg: MoveUnit.Degrees
-     * @param braking тип торможения, eg: MotionBraking.Hold
+     * Synchronized chassis movement with steering ratio and speed.
+     * @param turnRatio steering ratio (> 0 turns right, < 0 turns left), eg: 0
+     * @param speed driving speed (power), eg: 50
+     * @param value rotation or duration value, eg: 500
+     * @param unit measurement unit, eg: MoveUnit.Degrees
+     * @param braking braking mode, eg: MotionBraking.Hold
      */
     //% blockId="ChassisSyncSteeringMovement"
     //% block="sync chassis movement in direction $turnRatio at $speed\\% for value = $value $unit braking $braking"
@@ -474,8 +474,8 @@ namespace chassis {
     //% turnRatio.shadow="motorTurnRatioPicker"
     //% speed.shadow="motorSpeedPicker"
     //% weight="98" blockGap="8"
-    //% subcategory="Движение"
-    //% group="Синхронизированное движение"
+    //% subcategory="Movement"
+    //% group="Synchronized movement"
     export function syncSteeringMovement(turnRatio: number, speed: number, value: number, unit: MoveUnit, braking: MotionBraking) {
         const { speedLeft, speedRight } = getSpeedsAtSteering(turnRatio, speed);
         syncMovement(speedLeft, speedRight, value, unit, braking);
@@ -516,17 +516,16 @@ namespace chassis {
     }
 
     /**
-     * Синхронизация с плавным ускорением и замедлением при прямолинейном движении. 
-     * Значения расстояний устанавливается в тиках энкодера.
-     * Для движения вперёд устанавливается положительная дистанция totalValue, а назад - отрицательная.
-     * Расстояния accelValue и decelValue всегда должны быть положительными (отрицательные значения будут взяты по модулю).
-     * Скорости всегда должны быть положительными (отрицательное значение будет взято по модулю).
-     * @param vStart начальная скорость (мощность) двигателя, eg: 20
-     * @param vMax максимальная скорость (мощность) двигателя, eg: 50
-     * @param vFinish конечная скорость (мощность) двигателя, eg: 10
-     * @param totalValue значение общей длины для энкодера, eg: 300
-     * @param accelValue значение длины ускорения для энкодера, eg: 50
-     * @param decelValue значение длины замедления для энкодера, eg: 100
+     * Synchronized linear movement with smooth acceleration and deceleration.
+     * Distances are specified in encoder ticks.
+     * Positive totalValue drives forward; negative totalValue drives backward.
+     * accelValue, decelValue, and speeds must be positive (negative values are converted to their absolute value).
+     * @param vStart starting motor speed (power), eg: 20
+     * @param vMax maximum motor speed (power), eg: 50
+     * @param vFinish finishing motor speed (power), eg: 10
+     * @param totalValue total distance in encoder ticks, eg: 300
+     * @param accelValue acceleration distance in encoder ticks, eg: 50
+     * @param decelValue deceleration distance in encoder ticks, eg: 100
      */
     //% blockId="ChassisSyncLinearRampMovement"
     //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
@@ -536,8 +535,8 @@ namespace chassis {
     //% vMax.shadow="motorSpeedPicker"
     //% vFinish.shadow="motorSpeedPicker"
     //% weight="99"
-    //% subcategory="Движение"
-    //% group="Синхронизированное движение с ускорениями"
+    //% subcategory="Movement"
+    //% group="Synchronized ramp movement"
     export function syncLinearRampMovement(vStart: number, vMax: number, vFinish: number, totalValue: number, accelValue: number, decelValue: number) {
         if (!leftMotor || !rightMotor) return;
         if (vMax == 0 || totalValue == 0) {
