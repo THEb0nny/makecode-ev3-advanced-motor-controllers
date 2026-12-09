@@ -35,9 +35,7 @@ function LineFollowExample(speed: number) {
 */
 
 function RampArcMovementExample(vStarting: number, vLeftMax: number, vRightMax: number, vFinishing: number, accelDist: number, decelDist: number, totalDist: number, debug: boolean = false) {
-    if (totalDist == 0) {
-        return;
-    }
+    if (totalDist == 0) return;
     if (vLeftMax == 0 && vRightMax == 0) { // Если обе набираемых скоростей указаны как 0
         console.log("Error: Both vLeftMax and vRightMax cannot be 0!");
         control.assert(false, 2);
