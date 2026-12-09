@@ -9,8 +9,9 @@
 //% weight=99
 //% advanced=true
 namespace advmotctrls {
-    // Синхронизация колёс по соотношению скоростей
-    // Используется математика параболистического профиля ускорения моторов
+
+    // Motor synchronization based on speed ratio
+    // Parabolic motor acceleration profile mathematics is used
 
     interface MotorsPower {
         pwrLeft: number;
