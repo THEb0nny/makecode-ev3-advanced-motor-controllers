@@ -5,8 +5,8 @@
     "license": "MIT",
     "dependencies": {
         "ev3": "*",
-        "automation": "github:microsoft/pxt-automation#v0.0.3",
-        "control-tools": "github:theb0nny/makecode-ev3-control-tools#v2.1.4"
+        "control-tools": "github:theb0nny/makecode-ev3-control-tools#v2.1.4",
+        "automation": "github:theb0nny/pxt-automation#v1.1.0"
     },
     "files": [
         "README.md",
