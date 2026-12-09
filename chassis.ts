@@ -528,7 +528,7 @@ namespace chassis {
      * @param accelValue значение длины ускорения для энкодера, eg: 50
      * @param decelValue значение длины замедления для энкодера, eg: 100
      */
-    //% blockId="ChassisSyncRampMovement"
+    //% blockId="ChassisSyncLinearRampMovement"
     //% block="sync chassis linear ramp movement at start $vStart\\% max $vMax\\% finish $vFinish\\% for distance $totalValue acceleration $accelValue deceleration $decelValue"
     //% block.loc.ru="синхронизированное линейное движение шасси с ускорением на старте $vStart\\% макс $vMax\\% финише $vFinish\\% на расстояние $totalValue ускорения $accelValue замедления $decelValue"
     //% inlineInputMode="inline"
