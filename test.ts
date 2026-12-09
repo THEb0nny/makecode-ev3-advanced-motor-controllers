@@ -65,33 +65,39 @@ function RampArcMovementExample(vStarting: number, vLeftMax: number, vRightMax: 
     }
 
     const absTotalDist = Math.abs(totalDist);
-    const absAccelDist = Math.abs(accelDist);
-    const absDecelDist = Math.abs(decelDist);
+    let absAccelDist = Math.abs(accelDist);
+    let absDecelDist = Math.abs(decelDist);
+
+    if (absAccelDist + absDecelDist > absTotalDist) { // Проверка суммы дистанций ускорения/замедления
+        console.log(`Warning: accelDist (${absAccelDist}) + decelDist (${absDecelDist}) > totalDist (${absTotalDist}). Profile will be scaled down.`);
+        const ratio = absTotalDist / (absAccelDist + absDecelDist);
+        absAccelDist *= ratio;
+        absDecelDist *= ratio;
+    }
+
     const accelCalcMotRot = (absAccelDist / (Math.PI * chassis.getWheelDiametr())) * motors.cpr;
     const decelCalcMotRot = (absDecelDist / (Math.PI * chassis.getWheelDiametr())) * motors.cpr;
     const totalCalcMotRot = (absTotalDist / (Math.PI * chassis.getWheelDiametr())) * motors.cpr;
 
-    if (absAccelDist + absDecelDist > absTotalDist) { // Проверка суммы дистанций ускорения/замедления
-        console.log(`Warning: accelDist (${absAccelDist}) + decelDist (${absDecelDist}) > totalDist (${absTotalDist}). Profile will be scaled down.`);
-    }
-
     advmotctrls.accTwoEncComplexMotionConfig(vStarting, vLeftMax, vRightMax, vFinishing, totalCalcMotRot, accelCalcMotRot, decelCalcMotRot, dirSign < 0, dirSign < 0);
     
     chassis.pidChassisSync.setGains(chassis.getSyncRegulatorKp(), chassis.getSyncRegulatorKi(), chassis.getSyncRegulatorKd());
+    chassis.pidChassisSync.setDerivativeFilter(chassis.getSyncRegulatorKf());
     chassis.pidChassisSync.setControlSaturation(-100, 100);
     chassis.pidChassisSync.setPoint(0); // Установить нулевую уставку регулятору
     chassis.pidChassisSync.reset();
     
     control.timer8.reset();
-    let prevTime = control.millis();
+    let prevTime = control.micros();
     while (true) {
-        const currTime = control.millis();
-        const dt = currTime - prevTime;
+        const currTime = control.micros();
+        const dt = (currTime - prevTime) / 1000;
         prevTime = currTime;
         const eml = chassis.leftMotor.angle() - emlPrev, emr = chassis.rightMotor.angle() - emrPrev;
         const out = advmotctrls.accTwoEncComplexMotionCompute(eml, emr);
         if (out.isDoneLeft || out.isDoneRight) break;
-        const error = advmotctrls.getErrorSyncMotors(eml, emr, out.pwrLeft, out.pwrRight);
+        const errorRaw = advmotctrls.getErrorSyncMotors(eml, emr, out.pwrLeft, out.pwrRight);
+        const error = Math.clamp(-1000, 1000, errorRaw);
         const u = chassis.pidChassisSync.compute(dt == 0 ? 1 : dt, -error);
         const powers = advmotctrls.getPwrSyncMotors(u, out.pwrLeft, out.pwrRight);
         chassis.setPower(powers.pwrLeft, powers.pwrRight);
